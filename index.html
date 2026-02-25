@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter-Stryke - Tactical FPS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0e1a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* HUD Overlay */
+        #hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Top HUD */
+        #top-hud {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #round-timer {
+            font-family: 'Orbitron', monospace;
+            font-size: 48px;
+            font-weight: 900;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.6),
+                         0 0 40px rgba(0, 255, 136, 0.3);
+            letter-spacing: 4px;
+        }
+
+        .team-score {
+            font-family: 'Orbitron', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 2px solid;
+        }
+
+        #cursed-score {
+            background: rgba(255, 50, 50, 0.15);
+            border-color: #ff3232;
+            color: #ff3232;
+        }
+
+        #sorcerers-score {
+            background: rgba(50, 150, 255, 0.15);
+            border-color: #3296ff;
+            color: #3296ff;
+        }
+
+        /* Bottom Left - Health & Armor */
+        #bottom-left-hud {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .stat-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(10, 14, 26, 0.85);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+            backdrop-filter: blur(10px);
+        }
+
+        #health-container {
+            border-left-color: #00ff88;
+        }
+
+        #armor-container {
+            border-left-color: #3296ff;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 36px;
+            font-weight: 700;
+            min-width: 90px;
+        }
+
+        .stat-bar {
+            width: 200px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        #health-bar-fill {
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+        }
+
+        #armor-bar-fill {
+            background: linear-gradient(90deg, #3296ff, #1e5fa8);
+            box-shadow: 0 0 15px rgba(50, 150, 255, 0.5);
+        }
+
+        /* Bottom Right - Weapon Info */
+        #bottom-right-hud {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        #weapon-info {
+            background: rgba(10, 14, 26, 0.85);
+            padding: 12px 24px;
+            border-radius: 8px;
+            border-right: 4px solid #ff8c00;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #weapon-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ff8c00;
+        }
+
+        #ammo-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 42px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        #ammo-reserve {
+            font-size: 28px;
+            color: #888;
+            margin-left: 8px;
+        }
+
+        /* Bottom Center - Abilities */
+        #abilities-hud {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .ability-slot {
+            width: 70px;
+            height: 70px;
+            background: rgba(10, 14, 26, 0.85);
+            border: 3px solid #444;
+            border-radius: 12px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ability-slot.ready {
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .ability-slot.cooldown {
+            border-color: #666;
+        }
+
+        .ability-key {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .ability-cooldown {
+            font-family: 'Orbitron', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff3232;
+        }
+
+        .ability-icon {
+            font-size: 28px;
+        }
+
+        /* Top Right - Minimap */
+        #minimap-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            background: rgba(10, 14, 26, 0.9);
+            border: 2px solid #444;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        #minimap {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* Crosshair */
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+
+        .crosshair-line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .crosshair-horizontal {
+            width: 8px;
+            height: 2px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .crosshair-vertical {
+            width: 2px;
+            height: 8px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Menu Screens */
+        .menu-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1e3a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+            z-index: 200;
+        }
+
+        .menu-screen.hidden {
+            display: none;
+        }
+
+        #main-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 96px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff3232, #ff8c00, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 60px rgba(255, 50, 50, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+        }
+
+        #main-subtitle {
+            font-size: 24px;
+            color: #888;
+            margin-bottom: 60px;
+            letter-spacing: 4px;
+        }
+
+        .menu-button {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            padding: 18px 48px;
+            margin: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            pointer-events: all;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-button:hover {
+            background: rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Character Select */
+        #character-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .character-card {
+            width: 200px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            pointer-events: all;
+        }
+
+        .character-card:hover {
+            border-color: #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .character-card.selected {
+            border-color: #ff8c00;
+            background: rgba(255, 140, 0, 0.1);
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.4);
+        }
+
+        .character-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: #00ff88;
+            margin-bottom: 8px;
+        }
+
+        .character-role {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .character-abilities {
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Buy Menu */
+        #buy-menu {
+            width: 80%;
+            max-width: 1200px;
+            background: rgba(10, 14, 26, 0.95);
+            border: 3px solid #00ff88;
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(15px);
+        }
+
+        #buy-timer {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 36px;
+            color: #00ff88;
+            margin-bottom: 30px;
+        }
+
+        #buy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .buy-item {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            pointer-events: all;
+        }
+
+        .buy-item:hover {
+            border-color: #00ff88;
+            transform: translateY(-2px);
+        }
+
+        .buy-item-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .buy-item-price {
+            font-family: 'Orbitron', monospace;
+            font-size: 20px;
+            color: #ff8c00;
+        }
+
+        /* Kill Feed */
+        #kill-feed {
+            position: absolute;
+            top: 100px;
+            right: 20px;
+            width: 300px;
+            pointer-events: none;
+        }
+
+        .kill-entry {
+            background: rgba(10, 14, 26, 0.85);
+            padding: 8px 16px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 3px solid #ff3232;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            background: #0a0e1a;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 6px solid rgba(0, 255, 136, 0.2);
+            border-top-color: #00ff88;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #loading-text {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #00ff88;
+        }
+
+        /* Notifications */
+        #notification {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px 60px;
+            border-radius: 12px;
+            font-family: 'Orbitron', monospace;
+            font-size: 36px;
+            font-weight: 700;
+            color: #00ff88;
+            text-align: center;
+            pointer-events: none;
+            z-index: 300;
+            display: none;
+        }
+
+        #notification.show {
+            display: block;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="menu-screen">
+            <div class="loading-spinner"></div>
+            <div id="loading-text">Loading Counter-Stryke...</div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="menu-screen hidden">
+            <h1 id="main-title">COUNTER-STRYKE</h1>
+            <p id="main-subtitle">TACTICAL FPS PROTOTYPE</p>
+            <button class="menu-button" onclick="showCharacterSelect()">PLAY MATCH</button>
+            <button class="menu-button" onclick="showTraining()">TRAINING</button>
+            <button class="menu-button" onclick="showSettings()">SETTINGS</button>
+        </div>
+
+        <!-- Character Select -->
+        <div id="character-select" class="menu-screen hidden">
+            <h2 style="font-size: 48px; margin-bottom: 20px; color: #00ff88;">SELECT CHARACTER</h2>
+            <div id="character-grid"></div>
+            <button class="menu-button" onclick="confirmCharacter()" style="margin-top: 40px;">CONFIRM</button>
+        </div>
+
+        <!-- Buy Menu -->
+        <div id="buy-menu-screen" class="menu-screen hidden">
+            <div id="buy-menu">
+                <div id="buy-timer">BUY PHASE: 25s</div>
+                <div id="buy-grid"></div>
+            </div>
+        </div>
+
+        <!-- 3D Scene -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD Overlay -->
+        <div id="hud" class="hidden">
+            <!-- Top HUD -->
+            <div id="top-hud">
+                <div id="cursed-score" class="team-score">CURSED: 0</div>
+                <div id="round-timer">2:40</div>
+                <div id="sorcerers-score" class="team-score">SORCERERS: 0</div>
+            </div>
+
+            <!-- Bottom Left - Health & Armor -->
+            <div id="bottom-left-hud">
+                <div id="health-container" class="stat-container">
+                    <div id="health-value" class="stat-value">100</div>
+                    <div class="stat-bar">
+                        <div id="health-bar-fill" class="stat-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div id="armor-container" class="stat-container">
+                    <div id="armor-value" class="stat-value">50</div>
+                    <div class="stat-bar">
+                        <div id="armor-bar-fill" class="stat-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Right - Weapon Info -->
+            <div id="bottom-right-hud">
+                <div id="weapon-info">
+                    <div id="weapon-name">PHANTOM AR</div>
+                    <div id="ammo-display">
+                        <span id="ammo-mag">30</span>
+                        <span id="ammo-reserve">/90</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Center - Abilities -->
+            <div id="abilities-hud">
+                <div class="ability-slot ready" id="ability-q">
+                    <div class="ability-key">Q</div>
+                    <div class="ability-icon">⚡</div>
+                </div>
+                <div class="ability-slot ready" id="ability-e">
+                    <div class="ability-key">E</div>
+                    <div class="ability-icon">🛡️</div>
+                </div>
+                <div class="ability-slot" id="ability-ult">
+                    <div class="ability-key">X</div>
+                    <div class="ability-icon">💥</div>
+                    <div class="ability-cooldown">6</div>
+                </div>
+            </div>
+
+            <!-- Crosshair -->
+            <div id="crosshair">
+                <div class="crosshair-line crosshair-horizontal" style="left: -12px;"></div>
+                <div class="crosshair-line crosshair-horizontal" style="right: -12px;"></div>
+                <div class="crosshair-line crosshair-vertical" style="top: -12px;"></div>
+                <div class="crosshair-line crosshair-vertical" style="bottom: -12px;"></div>
+            </div>
+
+            <!-- Minimap -->
+            <div id="minimap-container">
+                <canvas id="minimap"></canvas>
+            </div>
+
+            <!-- Kill Feed -->
+            <div id="kill-feed"></div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+{
+  "maps": [
+    {
+      "id": "dustway",
+      "name": "Dustway",
+      "dimensions": {
+        "width": 80,
+        "depth": 80,
+        "mid_corridor_length": 48
+      },
+      "sites": {
+        "a_site": {
+          "position": [20, 0, 20],
+          "dimensions": [12, 10],
+          "features": [
+            {
+              "type": "sniper_nest",
+              "position": [18, 3, 18],
+              "height": 3
+            },
+            {
+              "type": "sniper_nest",
+              "position": [24, 3, 24],
+              "height": 3
+            }
+          ],
+          "plant_zones": [
+            {
+              "position": [21, 0, 21],
+              "radius": 1.2
+            }
+          ]
+        },
+        "b_site": {
+          "position": [60, 0, 60],
+          "dimensions": [10, 14],
+          "features": [
+            {
+              "type": "cover_corridor",
+              "position": [58, 0, 58],
+              "length": 8
+            }
+          ],
+          "plant_zones": [
+            {
+              "position": [62, 0, 62],
+              "radius": 1.2
+            }
+          ]
+        }
+      },
+      "lanes": {
+        "long": {
+          "start": [10, 0, 10],
+          "end": [10, 0, 70],
+          "sight_distance": 60
+        },
+        "mid": {
+          "start": [40, 0, 10],
+          "end": [40, 0, 58],
+          "sight_distance": 48
+        },
+        "close_alley": {
+          "start": [70, 0, 30],
+          "end": [70, 0, 38],
+          "sight_distance": 8
+        }
+      },
+      "spawns": {
+        "cursed": [
+          [5, 0, 5],
+          [8, 0, 5],
+          [5, 0, 8],
+          [8, 0, 8],
+          [6.5, 0, 6.5]
+        ],
+        "sorcerers": [
+          [75, 0, 75],
+          [72, 0, 75],
+          [75, 0, 72],
+          [72, 0, 72],
+          [73.5, 0, 73.5]
+        ]
+      },
+      "rotation_time_walk": 22,
+      "spawn_to_site_time": 20
+    },
+    {
+      "id": "shibura",
+      "name": "Shibura Crossing",
+      "dimensions": {
+        "width": 70,
+        "depth": 70,
+        "vertical_levels": 3
+      },
+      "sites": {
+        "a_site": {
+          "position": [20, 0, 35],
+          "dimensions": [14, 12],
+          "level": 0,
+          "features": [
+            {
+              "type": "tight_corridors",
+              "count": 3,
+              "width": 2.5
+            }
+          ],
+          "plant_zones": [
+            {
+              "position": [22, 0, 36],
+              "radius": 1.2
+            }
+          ]
+        },
+        "b_site": {
+          "position": [50, 6, 35],
+          "dimensions": [15, 13],
+          "level": 2,
+          "features": [
+            {
+              "type": "rooftop_long_angles",
+              "sight_lines": 45
+            }
+          ],
+          "plant_zones": [
+            {
+              "position": [52, 6, 36],
+              "radius": 1.2
+            }
+          ]
+        }
+      },
+      "mid_plaza": {
+        "position": [35, 0, 35],
+        "radius": 13,
+        "zipline": {
+          "start": [30, 3, 35],
+          "end": [40, 3, 35],
+          "traverse_time": 1.8
+        }
+      },
+      "spawns": {
+        "cursed": [
+          [10, 0, 10],
+          [12, 0, 10],
+          [10, 0, 12],
+          [12, 0, 12],
+          [11, 0, 11]
+        ],
+        "sorcerers": [
+          [60, 0, 60],
+          [58, 0, 60],
+          [60, 0, 58],
+          [58, 0, 58],
+          [59, 0, 59]
+        ]
+      },
+      "rotation_time_walk": 14,
+      "spawn_to_site_time": 18
+    },
+    {
+      "id": "training",
+      "name": "Training Grounds",
+      "dimensions": {
+        "width": 60,
+        "depth": 40
+      },
+      "zones": {
+        "range_markers": [10, 20, 30],
+        "grenade_practice": {
+          "position": [15, 0, 10],
+          "dimensions": [10, 10]
+        },
+        "ability_test": {
+          "position": [35, 0, 10],
+          "dimensions": [15, 10]
+        },
+        "quick_plant": {
+          "position": [30, 0, 28],
+          "dimensions": [8, 8],
+          "plant_zones": [
+            {
+              "position": [30, 0, 28],
+              "radius": 1.2
+            }
+          ]
+        }
+      },
+      "spawns": {
+        "cursed": [
+          [10, 0, 35],
+          [12, 0, 35]
+        ],
+        "sorcerers": [
+          [50, 0, 35],
+          [48, 0, 35]
+        ]
+      }
+    }
+  ]
+}

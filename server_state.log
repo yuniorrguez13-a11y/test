@@ -1,0 +1,168 @@
+# Counter-Stryke Server State Log
+# Authoritative game state changes and round flow
+# Server Tick Rate: 64 Hz
+# Format: [TICK] [TIMESTAMP] [EVENT] [STATE_DATA]
+
+[0000] [2026-02-24T14:00:00.000Z] SERVER_START {"version": "1.0.0", "tick_rate": 64, "max_players": 10}
+
+[0001] [2026-02-24T14:00:00.015Z] PLAYER_CONNECT {"player_id": "player1", "ip": "127.0.0.1", "name": "Player", "auth": true}
+
+[0128] [2026-02-24T14:00:02.000Z] MATCH_INITIALIZE {"match_id": "match_001", "map": "dustway", "mode": "5v5"}
+
+[0256] [2026-02-24T14:00:04.000Z] TEAM_ASSIGN {"player_id": "player1", "team": "cursed", "character": "gonjo"}
+
+[0384] [2026-02-24T14:00:06.000Z] BOT_SPAWN {"bot_id": "bot_cursed_0", "team": "cursed", "character": "yuji", "spawn": [8, 0, 5]}
+[0385] [2026-02-24T14:00:06.015Z] BOT_SPAWN {"bot_id": "bot_cursed_1", "team": "cursed", "character": "megumi", "spawn": [5, 0, 8]}
+[0386] [2026-02-24T14:00:06.031Z] BOT_SPAWN {"bot_id": "bot_cursed_2", "team": "cursed", "character": "nobara", "spawn": [8, 0, 8]}
+[0387] [2026-02-24T14:00:06.046Z] BOT_SPAWN {"bot_id": "bot_cursed_3", "team": "cursed", "character": "suguru", "spawn": [6.5, 0, 6.5]}
+
+[0392] [2026-02-24T14:00:06.125Z] BOT_SPAWN {"bot_id": "bot_sorcerers_0", "team": "sorcerers", "character": "ryomen", "spawn": [75, 0, 75]}
+[0393] [2026-02-24T14:00:06.140Z] BOT_SPAWN {"bot_id": "bot_sorcerers_1", "team": "sorcerers", "character": "gonjo", "spawn": [72, 0, 75]}
+[0394] [2026-02-24T14:00:06.156Z] BOT_SPAWN {"bot_id": "bot_sorcerers_2", "team": "sorcerers", "character": "yuji", "spawn": [75, 0, 72]}
+[0395] [2026-02-24T14:00:06.171Z] BOT_SPAWN {"bot_id": "bot_sorcerers_3", "team": "sorcerers", "character": "megumi", "spawn": [72, 0, 72]}
+[0396] [2026-02-24T14:00:06.187Z] BOT_SPAWN {"bot_id": "bot_sorcerers_4", "team": "sorcerers", "character": "nobara", "spawn": [73.5, 0, 73.5]}
+
+# ROUND 1 START
+[0512] [2026-02-24T14:00:08.000Z] ROUND_START {"round": 1, "scores": {"cursed": 0, "sorcerers": 0}}
+
+[0513] [2026-02-24T14:00:08.015Z] PHASE_CHANGE {"from": null, "to": "buy", "duration": 25}
+
+[0520] [2026-02-24T14:00:08.125Z] SPAWN_PROTECTION {"all_players": true, "duration": 3.0, "invulnerable_until": 544}
+
+[0544] [2026-02-24T14:00:08.500Z] SPAWN_PROTECTION_END {"all_players": true}
+
+[0640] [2026-02-24T14:00:10.000Z] PURCHASE {"player_id": "player1", "item": "rifle_a", "cost": 0, "credits_remaining": 0}
+
+[0896] [2026-02-24T14:00:14.000Z] PURCHASE {"player_id": "bot_cursed_2", "item": "smg_a", "cost": 0, "credits_remaining": 0}
+
+[1024] [2026-02-24T14:00:16.000Z] BUY_PHASE_WARNING {"time_remaining": 17}
+
+[1600] [2026-02-24T14:00:25.000Z] PHASE_CHANGE {"from": "buy", "to": "action", "duration": 160}
+
+[1601] [2026-02-24T14:00:25.015Z] ROUND_TIMER_START {"time": 160, "expires_at": 11841}
+
+# ACTION PHASE
+[1700] [2026-02-24T14:00:26.562Z] POSITION_UPDATE {"player_id": "player1", "pos": [10.5, 0, 10.2], "rot": [0, 0.45, 0], "vel": [0, 0, -4.4]}
+
+[1856] [2026-02-24T14:00:29.000Z] ABILITY_USE {"player_id": "player1", "ability": "Q", "character": "gonjo", "ability_name": "Limitedless Shield", "cast_time": 0.25}
+
+[1872] [2026-02-24T14:00:29.250Z] ABILITY_ACTIVE {"player_id": "player1", "ability": "Q", "duration": 3.0, "expires_at": 2064}
+
+[2048] [2026-02-24T14:00:32.000Z] POSITION_UPDATE {"player_id": "bot_sorcerers_2", "pos": [68.3, 0, 65.7], "rot": [0, -2.1, 0], "vel": [-4.4, 0, -4.4]}
+
+[2304] [2026-02-24T14:00:36.000Z] WEAPON_FIRE {"player_id": "player1", "weapon": "rifle_a", "shot": 1, "direction": [0.12, -0.03, 0.98], "spread": 0.015}
+
+[2305] [2026-02-24T14:00:36.015Z] HIT_DETECTED {"shooter": "player1", "target": "bot_sorcerers_2", "weapon": "rifle_a", "hitbox": "body", "damage": 30, "distance": 42.3}
+
+[2306] [2026-02-24T14:00:36.031Z] HEALTH_UPDATE {"player_id": "bot_sorcerers_2", "health_before": 100, "health_after": 70, "armor_before": 50, "armor_after": 38}
+
+[2336] [2026-02-24T14:00:36.500Z] WEAPON_FIRE {"player_id": "player1", "weapon": "rifle_a", "shot": 2, "direction": [0.14, -0.02, 0.99], "spread": 0.018}
+
+[2337] [2026-02-24T14:00:36.515Z] HIT_DETECTED {"shooter": "player1", "target": "bot_sorcerers_2", "weapon": "rifle_a", "hitbox": "head", "damage": 60, "distance": 41.8}
+
+[2338] [2026-02-24T14:00:36.531Z] HEALTH_UPDATE {"player_id": "bot_sorcerers_2", "health_before": 70, "health_after": 10, "armor_before": 38, "armor_after": 38}
+
+[2432] [2026-02-24T14:00:38.000Z] WEAPON_FIRE {"player_id": "bot_sorcerers_0", "weapon": "pistol_a", "shot": 1, "direction": [-0.23, 0.01, -0.97], "spread": 0.012}
+
+[2433] [2026-02-24T14:00:38.015Z] MISS {"shooter": "bot_sorcerers_0", "target": "player1", "distance": 58.2, "reason": "spread"}
+
+[2560] [2026-02-24T14:00:40.000Z] ABILITY_USE {"player_id": "bot_cursed_1", "ability": "Q", "character": "megumi", "ability_name": "Shadow Scout", "cast_time": 0.3}
+
+[2579] [2026-02-24T14:00:40.300Z] ABILITY_ACTIVE {"player_id": "bot_cursed_1", "ability": "Q", "drone_id": "scout_001", "health": 20, "duration": 12.0}
+
+[2816] [2026-02-24T14:00:44.000Z] INTEL_PING {"source": "scout_001", "detected": "bot_sorcerers_3", "position": [65.2, 0, 58.4], "duration": 2.0}
+
+[3072] [2026-02-24T14:00:48.000Z] WEAPON_FIRE {"player_id": "player1", "weapon": "rifle_a", "shot": 3, "direction": [0.15, 0.02, 0.98], "spread": 0.021}
+
+[3073] [2026-02-24T14:00:48.015Z] HIT_DETECTED {"shooter": "player1", "target": "bot_sorcerers_2", "weapon": "rifle_a", "hitbox": "body", "damage": 30, "distance": 38.5}
+
+[3074] [2026-02-24T14:00:48.031Z] PLAYER_ELIMINATED {"victim": "bot_sorcerers_2", "killer": "player1", "weapon": "rifle_a", "headshot": false}
+
+[3075] [2026-02-24T14:00:48.046Z] ULT_POINTS {"player_id": "player1", "points_before": 0, "points_after": 1, "ult_cost": 6}
+
+[3076] [2026-02-24T14:00:48.062Z] KILL_FEED {"killer": "player1", "victim": "bot_sorcerers_2", "weapon": "rifle_a", "headshot": false}
+
+[3328] [2026-02-24T14:00:52.000Z] ABILITY_USE {"player_id": "player1", "ability": "E", "character": "gonjo", "ability_name": "Teleport Step", "cast_time": 0.0}
+
+[3329] [2026-02-24T14:00:52.015Z] TELEPORT {"player_id": "player1", "from": [32.1, 0, 28.5], "to": [32.1, 0, 16.5], "distance": 12.0, "invuln_frames": 8}
+
+[3584] [2026-02-24T14:00:56.000Z] WEAPON_FIRE {"player_id": "bot_sorcerers_0", "weapon": "sniper_a", "shot": 1, "direction": [-0.34, -0.05, -0.94], "spread": 0.004}
+
+[3585] [2026-02-24T14:00:56.015Z] HIT_DETECTED {"shooter": "bot_sorcerers_0", "target": "bot_cursed_0", "weapon": "sniper_a", "hitbox": "body", "damage": 160, "distance": 72.3}
+
+[3586] [2026-02-24T14:00:56.031Z] PLAYER_ELIMINATED {"victim": "bot_cursed_0", "killer": "bot_sorcerers_0", "weapon": "sniper_a", "headshot": false}
+
+[3840] [2026-02-24T14:01:00.000Z] TEAM_STATUS {"cursed_alive": 4, "sorcerers_alive": 4, "time_remaining": 135}
+
+[4096] [2026-02-24T14:01:04.000Z] ABILITY_USE {"player_id": "bot_sorcerers_4", "ability": "Q", "character": "nobara", "ability_name": "Nail Throw", "cast_time": 0.3}
+
+[4115] [2026-02-24T14:01:04.300Z] PROJECTILE_SPAWN {"ability": "nail_throw", "position": [58.3, 1.5, 45.2], "velocity": [5.2, 3.1, 8.4], "fuse": 2.0}
+
+[4243] [2026-02-24T14:01:06.300Z] PROJECTILE_EXPLODE {"ability": "nail_throw", "position": [62.7, 0.2, 54.8], "radius": 3.0, "damage": 45}
+
+[4244] [2026-02-24T14:01:06.315Z] AREA_DAMAGE {"ability": "nail_throw", "targets": [{"id": "bot_cursed_3", "damage": 32, "distance": 2.1}]}
+
+[5120] [2026-02-24T14:01:20.000Z] ABILITY_USE {"player_id": "player1", "ability": "ULT", "character": "gonjo", "ability_name": "Infinite Void", "cast_time": 0.9}
+
+[5178] [2026-02-24T14:01:20.900Z] ABILITY_ACTIVE {"player_id": "player1", "ability": "ULT", "dome_center": [45.2, 0, 38.7], "radius": 8.0, "duration": 5.0}
+
+[5200] [2026-02-24T14:01:21.250Z] DOME_EFFECT {"ability": "infinite_void", "affected": ["bot_sorcerers_0", "bot_sorcerers_3"], "slow": 0.35, "dps": 20}
+
+[5888] [2026-02-24T14:01:32.000Z] WEAPON_FIRE {"player_id": "bot_sorcerers_1", "weapon": "rifle_a", "shot": 1, "direction": [0.45, 0.12, 0.88], "spread": 0.015}
+
+[5889] [2026-02-24T14:01:32.015Z] HIT_DETECTED {"shooter": "bot_sorcerers_1", "target": "player1", "weapon": "rifle_a", "hitbox": "body", "damage": 30, "distance": 28.4}
+
+[5890] [2026-02-24T14:01:32.031Z] HEALTH_UPDATE {"player_id": "player1", "health_before": 100, "health_after": 82, "armor_before": 50, "armor_after": 38}
+
+[6400] [2026-02-24T14:01:40.000Z] DOME_DAMAGE_TICK {"ability": "infinite_void", "tick": 3, "targets": [{"id": "bot_sorcerers_0", "damage": 20}, {"id": "bot_sorcerers_3", "damage": 20}]}
+
+[6912] [2026-02-24T14:01:48.000Z] WEAPON_FIRE {"player_id": "player1", "weapon": "rifle_a", "shot": 15, "direction": [0.28, 0.08, 0.96], "spread": 0.045}
+
+[6913] [2026-02-24T14:01:48.015Z] HIT_DETECTED {"shooter": "player1", "target": "bot_sorcerers_3", "weapon": "rifle_a", "hitbox": "head", "damage": 60, "distance": 35.2}
+
+[6914] [2026-02-24T14:01:48.031Z] PLAYER_ELIMINATED {"victim": "bot_sorcerers_3", "killer": "player1", "weapon": "rifle_a", "headshot": true}
+
+[7168] [2026-02-24T14:01:52.000Z] TEAM_STATUS {"cursed_alive": 4, "sorcerers_alive": 3, "time_remaining": 93}
+
+# Multiple eliminations occur...
+
+[9600] [2026-02-24T14:02:30.000Z] TEAM_STATUS {"cursed_alive": 2, "sorcerers_alive": 1, "time_remaining": 55}
+
+[10240] [2026-02-24T14:02:40.000Z] PLAYER_ELIMINATED {"victim": "bot_sorcerers_4", "killer": "bot_cursed_3", "weapon": "smg_a", "headshot": false}
+
+[10241] [2026-02-24T14:02:40.015Z] WIN_CONDITION {"reason": "elimination", "winner": "cursed", "survivors": ["player1", "bot_cursed_3"]}
+
+# ROUND 1 END
+[10242] [2026-02-24T14:02:40.031Z] ROUND_END {"round": 1, "winner": "cursed", "reason": "elimination", "duration": 95.03}
+
+[10243] [2026-02-24T14:02:40.046Z] SCORE_UPDATE {"cursed": 1, "sorcerers": 0}
+
+[10244] [2026-02-24T14:02:40.062Z] PHASE_CHANGE {"from": "action", "to": "round_end", "duration": 6}
+
+[10628] [2026-02-24T14:02:46.062Z] ROUND_CLEANUP {"reset_player_states": true, "reset_abilities": true, "clear_projectiles": true}
+
+# ROUND 2 START
+[10752] [2026-02-24T14:02:48.000Z] ROUND_START {"round": 2, "scores": {"cursed": 1, "sorcerers": 0}}
+
+[10753] [2026-02-24T14:02:48.015Z] PHASE_CHANGE {"from": "round_end", "to": "buy", "duration": 25}
+
+# ... subsequent rounds continue ...
+
+# SERVER VALIDATION CHECKS
+[12000] [2026-02-24T14:03:07.500Z] ANTICHEAT_SCAN {"checks": ["impossible_speed", "teleport_without_ability", "damage_while_dead", "infinite_ammo"], "violations": 0}
+
+[14000] [2026-02-24T14:03:38.750Z] STATE_CONSISTENCY_CHECK {"player_positions": "valid", "health_ranges": "valid", "ability_cooldowns": "valid", "ammunition": "valid"}
+
+# STATISTICS
+# Server uptime: 3m 38s
+# Total ticks processed: 14,000
+# Average tick time: 0.012ms
+# Peak tick time: 0.089ms
+# Network packets sent: 2,847
+# Network packets received: 1,523
+# State updates broadcasted: 896
+# Collision checks performed: 5,234
+# Raycasts executed: 187
+# Players connected: 1
+# Bots active: 9
+# Rounds completed: 1

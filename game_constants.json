@@ -1,0 +1,113 @@
+{
+  "movement": {
+    "walk_speed": 4.4,
+    "sprint_speed": 7.0,
+    "crouch_speed": 2.2,
+    "jump_impulse": 5.5,
+    "stamina_regen": 12
+  },
+  "accuracy": {
+    "standing_multiplier": 1.0,
+    "moving_multiplier": 2.4,
+    "crouch_multiplier": 0.55,
+    "ads_multiplier": 0.45,
+    "bloom_moving": 0.18,
+    "bloom_decay_time": 0.35,
+    "recoil_recovery_tolerance": 1.8
+  },
+  "hitbox_multipliers": {
+    "head": 2.0,
+    "neck": 1.5,
+    "body": 1.0,
+    "limbs": 0.85
+  },
+  "armor": {
+    "damage_reduction_body": 0.4,
+    "damage_reduction_head_helmet": 0.4,
+    "starting_durability": 50
+  },
+  "round": {
+    "buy_phase_seconds": 25,
+    "max_action_seconds": 160,
+    "round_end_seconds": 6,
+    "rounds_to_win": 13,
+    "spawn_safety_seconds": 3,
+    "spawn_safety_grace": 0.5
+  },
+  "objective": {
+    "plant_time_seconds": 5,
+    "defuse_time_seconds": 6,
+    "defuse_time_with_kit_seconds": 3,
+    "plant_interrupt_on_damage": true,
+    "plant_site_radius": 1.2
+  },
+  "grenades": {
+    "frag": {
+      "max_damage": 100,
+      "radius": 5,
+      "fuse_time": 2.0
+    },
+    "smoke": {
+      "duration": 6,
+      "radius": 4
+    },
+    "flash": {
+      "blind_min": 1.2,
+      "blind_max": 2.4,
+      "radius": 6
+    },
+    "molotov": {
+      "duration": 6,
+      "damage_per_second": 12,
+      "radius": 3.5
+    }
+  },
+  "server": {
+    "tick_rate": 64,
+    "client_send_rate": 20,
+    "max_lag_ms": 300
+  },
+  "performance": {
+    "particle_cap": 225,
+    "particle_cap_low": 75,
+    "domain_vfx_particles": 80,
+    "admin_glow_brightness": 0.45
+  },
+  "player": {
+    "base_health": 100,
+    "max_health_overbuff": 140
+  },
+  "recoil_patterns": {
+    "rifle_a": [
+      [0.18, 0.0],
+      [0.36, 0.06],
+      [0.58, -0.10],
+      [0.82, 0.14],
+      [1.08, -0.08],
+      [1.36, 0.18],
+      [1.66, -0.12],
+      [1.98, 0.22],
+      [2.32, -0.16],
+      [2.68, 0.26]
+    ],
+    "pistol_a": [
+      [0.06, 0.01],
+      [0.12, -0.01],
+      [0.18, 0.02],
+      [0.24, -0.01],
+      [0.30, 0.01]
+    ],
+    "smg_a": [
+      [0.08, 0.03],
+      [0.16, -0.04],
+      [0.24, 0.05],
+      [0.32, -0.03],
+      [0.40, 0.04]
+    ],
+    "sniper_a": [
+      [0.25, 0.0],
+      [0.50, 0.02],
+      [0.75, -0.02]
+    ]
+  }
+}

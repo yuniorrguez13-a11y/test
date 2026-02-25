@@ -1,0 +1,6 @@
+weapon_id,weapon_name,weapon_type,magazine_size,rpm,body_damage,head_multiplier,reload_time_sec,recoil_vertical_deg,recoil_horizontal_deg,spread_base_deg,spread_moving_mult,spread_ads_mult,damage_falloff_start_m,damage_falloff_end_m,damage_falloff_percent,cost_credits
+pistol_a,Striker-9,pistol,12,420,28,2.0,1.9,0.06,0.02,1.2,2.4,0.45,0,20,55,0
+smg_a,Viper SMG,smg,30,850,20,1.8,2.1,0.08,0.05,2.5,2.4,0.45,0,15,50,1200
+rifle_a,Phantom AR,rifle,30,600,30,2.0,2.6,0.12,0.04,1.5,2.4,0.45,30,60,60,2900
+shotgun_a,Judge SG,shotgun,8,120,7,2.0,2.8,0.15,0.08,6.0,2.4,0.45,0,10,25,1800
+sniper_a,Operator AWP,sniper,5,45,160,2.0,3.0,0.25,0.02,0.4,2.4,0.45,0,120,90,4500

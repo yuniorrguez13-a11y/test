@@ -1,0 +1,25 @@
+character_id,character_name,ability_slot,ability_name,ability_type,cooldown_sec,duration_sec,cast_time_sec,damage,radius_m,special_effect,cost_ultimate_points,interaction_notes
+gonjo,Gonjo,passive,Anchor Stance,passive,0,0,0,0,0,reduced_knockback,0,passive always active
+gonjo,Gonjo,Q,Limitedless Shield,defensive,25,3,0.25,0,3,damage_reduction_70,0,blocks 70% projectile damage and grenade fragments in front hemisphere
+gonjo,Gonjo,E,Teleport Step,mobility,10,0,0,0,12,teleport_invuln_0.12s,0,12m forward blink with 0.12s invuln on arrival
+gonjo,Gonjo,ULT,Infinite Void,control,120,5,0.9,20,8,slow_0.35_movement_dps,6,dome slows enemies to 35% speed and 20 HP/s damage with 0.9s telegraph
+yuji,Yuji Itadari,passive,Cursed Energy,passive,0,0,0,0,0,bonus_melee_damage,0,passive enhanced melee
+yuji,Yuji Itadari,Q,Power Strike,damage,12,0,0.15,60,4,lunge_melee,0,4m lunge dealing 60 damage stopped by walls
+yuji,Yuji Itadari,E,Heal Focus,healing,35,4,0,40,0,channel_heal_cancel_on_dmg,0,restores 40 HP over 4s channel canceled by movement or damage
+yuji,Yuji Itadari,ULT,Rage Burst,buff,140,6,0,0,0,damage_buff_25_percent,6,increases outgoing damage by 25% for 6 seconds
+megumi,Megumi Fushigora,passive,Shadow Step,passive,0,0,0,0,0,reduced_footstep_audio,0,quieter movement
+megumi,Megumi Fushigora,Q,Shadow Scout,intel,45,12,0.3,0,0,spawn_drone_20hp,0,spawns scout drone 20 HP 12s duration pings enemies
+megumi,Megumi Fushigora,E,Trap Shadow,trap,20,50,0.4,0,0,root_1.5s_reveal_3s,0,place trap max 2 active roots 1.5s and reveals 3s
+megumi,Megumi Fushigora,ULT,Shadow Domain,summon,140,8,0.6,0,0,spawn_3_obstacles_15hp,7,spawns 3 destructible obstacles 15 HP each blocking paths
+nobara,Nobara Kugisaku,passive,Resonance,passive,0,0,0,0,0,ability_damage_bonus,0,passive ability synergy
+nobara,Nobara Kugisaku,Q,Nail Throw,damage,22,2,0.3,45,3,sticky_delayed_explosion,0,sticky nail detonates after 2s 45 damage 3m radius
+nobara,Nobara Kugisaku,E,Clone Doll,deception,30,6,0.2,0,0,decoy_1hp_mimics,0,deploys decoy 1 HP mimics footsteps and reload 6s
+nobara,Nobara Kugisaku,ULT,Curse Amplify,buff,150,5,0.5,0,4,cone_ally_ability_buff_60,7,cone 4m 60° amplifies ally ability damage 60% for 5s
+suguru,Suguru Getou,passive,Stockpile,passive,18,0,0,0,0,gain_stock_max2,0,gain 1 stock every 18s max 2 stocks
+suguru,Suguru Getou,Q,Disable Field,debuff,45,6,0.4,0,0,reduce_enemy_ability_20,0,field reduces enemy ability recharge 20% for 6s
+suguru,Suguru Getou,E,Curse Drain,debuff,30,8,0.2,0,0,disable_enemy_passive,1,consume stock to disable enemy passive 8s or 30s CD if no stock
+suguru,Suguru Getou,ULT,Mass Stun,control,160,1.5,0.7,0,6,aoe_stun,8,targeted AoE stun 1.5s within 6m radius
+ryomen,Ryomen Sukana,passive,Two-Faced,toggle,6,0,0,0,0,aggressive_20dmg_neg10speed,0,toggle Aggressive +20% dmg -10% speed or Balanced
+ryomen,Ryomen Sukana,Q,Slash Attack,damage,18,0,0.25,70,3,frontal_cleave,0,frontal cleave 3m dealing 70 damage
+ryomen,Ryomen Sukana,E,Blood Pact,buff,60,8,0.3,0,0,sacrifice_20hp_buff_25dmg,0,sacrifice 20 HP gain +25% damage for 8s
+ryomen,Ryomen Sukana,ULT,Malevolent Form,buff,170,4,0.8,20,0,kill_shockwave_armor_reduction,8,kills generate 20 damage shockwave reduce armor 30% 6s
